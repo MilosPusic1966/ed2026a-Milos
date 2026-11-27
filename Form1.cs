@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Data.SqlClient;
 
 namespace ed2026a_Milos
 {
@@ -15,6 +16,21 @@ namespace ed2026a_Milos
         public Form1()
         {
             InitializeComponent();
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            string CS= "Data Source=DESKTOP-6LPEK0P\\SQLEXPRESS;Initial Catalog=ed2026a;Integrated Security=True";
+            DataTable podaci = new DataTable();
+            SqlDataAdapter adapter = new SqlDataAdapter("SELECT * FROM osoba", CS);
+            adapter.Fill(podaci);
+            txtId.Text = podaci.Rows[0]["id"].ToString();
+            txtIme.Text = podaci.Rows[0]["ime"].ToString();
+            txtPrezime.Text = podaci.Rows[0]["prezime"].ToString();
+            txtJMBG.Text = podaci.Rows[0]["jmbg"].ToString();
+            txtEmail.Text = podaci.Rows[0]["email"].ToString();
+            txtLozinka.Text = podaci.Rows[0]["pass"].ToString();
+            txtUloga.Text = podaci.Rows[0]["uloga"].ToString();
         }
     }
 }
